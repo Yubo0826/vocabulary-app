@@ -4,6 +4,8 @@
 
 /* 深色模式由 <html class="dark"> 決定（預設跟隨系統，可用頁首按鈕切換，見 theme-toggle.tsx），shadcn 元件裡的 dark: 也會跟著生效 */
 @custom-variant dark (&:where(.dark, .dark *));
+/* 首頁步驟卡的 Bento 展開效果只在「有滑鼠＋寬螢幕（sm 以上）」時啟用；觸控與手機維持一般排版 */
+@custom-variant bento (@media (hover: hover) and (min-width: 40rem));
 
 /*
  * 配色：Material 3（Google）色彩規則，主色沿用長春花藍 #4263eb（見 docs/UI-STYLE.md 第 8 節）

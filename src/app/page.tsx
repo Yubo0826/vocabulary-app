@@ -1,9 +1,11 @@
-import { BookOpenCheck, Bookmark, Cloud, MousePointerClick, NotebookPen, Search } from "lucide-react";
+import { BookOpenCheck, Bookmark, Cloud, MousePointerClick, Search } from "lucide-react";
 import Link from "next/link";
 import { type CSSProperties, Suspense } from "react";
 import { SearchBox } from "@/components/search-box";
+import { TagChip } from "@/components/tag-chip";
 import { Button } from "@/components/ui/button";
 import { getCurrentUser } from "@/lib/session";
+import { BentoSteps } from "./bento-steps";
 
 /** fade-down 進場動畫的延遲（毫秒），讓區塊由上而下依序出現 */
 const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
@@ -14,7 +16,8 @@ export default function Home() {
       {/* 搜尋區：Material 3 的做法，不包卡片，大標題＋膠囊搜尋列（surface container high） */}
       <section className="flex flex-col gap-5 pt-8 pb-8 sm:pt-14">
         <h1 className="fade-down text-[2rem] leading-tight font-normal sm:text-[2.6rem]">查單字</h1>
-        <div className="fade-down" style={delay(80)}>
+        {/* fade-down 的 transform 會建立堆疊環境，提示清單的 z-index 出不去；整塊拉到介紹區上面，清單才不會被蓋住 */}
+        <div className="fade-down relative z-10" style={delay(80)}>
           <SearchBox autoFocus />
         </div>
       </section>
@@ -62,6 +65,22 @@ function SavePreview() {
   );
 }
 
+/** 筆記示意：一則單字筆記，帶標籤、有一段底色標示 */
+function NotePreview() {
+  return (
+    <div className="flex w-full max-w-52 flex-col gap-1.5 rounded-2xl bg-background p-3 text-sm shadow-sm">
+      <div className="flex items-center justify-between gap-2">
+        <span className="font-semibold">affect</span>
+        <TagChip name="易混淆" color="orange" className="text-[0.7rem] leading-4" />
+      </div>
+      <p className="text-xs leading-relaxed text-muted-foreground">
+        動詞「影響」；名詞要用{" "}
+        <span className="rounded-sm bg-amber-100 px-0.5 text-amber-900 dark:bg-amber-800/50 dark:text-amber-100">effect</span>
+      </p>
+    </div>
+  );
+}
+
 /** 複習示意：字卡上的單字與四個評分按鈕，「記得」被按下 */
 function ReviewPreview() {
   const ratings = [
@@ -96,25 +115,25 @@ const STEPS = [
     Preview: SavePreview,
   },
   {
-    title: "複習",
+    title: "筆記",
+    text: "每個字都能記下聯想和用法；文法、片語也能寫成自由筆記。用標籤分類，在「筆記」頁搜尋翻找。",
+    Preview: NotePreview,
+  },
+  {
+    title: "記憶卡片",
     text: "收藏的字自動變成字卡，FSRS 依你的記憶狀況排出下一次複習的時間。",
     Preview: ReviewPreview,
   },
 ];
 
 const DETAILS = [
-  {
-    icon: NotebookPen,
-    title: "筆記",
-    text: "每個字都能記下聯想和用法；文法、片語這類不屬於單一單字的，也能寫成自由筆記，在「筆記」頁搜尋翻找。",
-  },
   { icon: Cloud, title: "雲端同步", text: "手機、電腦接著用，手機可以加入主畫面。" },
   { icon: MousePointerClick, title: "閱讀時查字", text: "Chrome 擴充元件：讀英文網頁時反白＋Alt 就能查。" },
   { icon: BookOpenCheck, title: "出處清楚", text: "釋義與例句來自開放授權的字典與例句庫，逐筆標示來源。", href: "/about" },
 ];
 
 /**
- * 首頁搜尋列下方的介紹：給誰用、查字 → 收藏 → 複習的流程、其他特色。登入後不顯示。
+ * 首頁搜尋列下方的介紹：給誰用、查字 → 收藏 → 筆記 → 複習的流程、其他特色。登入後不顯示。
  * 各區塊依序 fade-down 進場（介紹晚一步串流進來，延遲從自己出現時算）
  */
 async function Intro() {
@@ -131,27 +150,12 @@ async function Intro() {
         </p>
       </div>
 
-      {/* 三張步驟卡：上半文字，下半深一階的底色放該步驟介面的縮小示意（純裝飾） */}
-      <ol className="grid gap-3 sm:grid-cols-3">
-        {STEPS.map(({ title, text, Preview }, i) => (
-          <li key={title} className="fade-down flex flex-col overflow-hidden rounded-2xl bg-card" style={delay(260 + i * 90)}>
-            <div className="flex flex-1 flex-col gap-1.5 p-5">
-              <h3 className="flex items-baseline gap-2 text-[1.05rem] font-semibold">
-                <span className="text-sm text-primary-ink tabular-nums">{i + 1}</span>
-                {title}
-              </h3>
-              <p className="text-sm text-pretty text-muted-foreground">{text}</p>
-            </div>
-            <div aria-hidden className="flex h-30 items-center justify-center bg-muted px-4 select-none sm:h-36">
-              <Preview />
-            </div>
-          </li>
-        ))}
-      </ol>
+      {/* 四張步驟卡（2×2 Bento，滑鼠移上去展開）：上半文字，下半深一階的底色放該步驟介面的縮小示意（純裝飾） */}
+      <BentoSteps baseDelay={260} steps={STEPS.map(({ title, text, Preview }) => ({ title, text, preview: <Preview /> }))} />
 
-      <ul className="grid gap-5 border-t pt-8 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-6">
+      <ul className="grid gap-5 border-t pt-8 sm:grid-cols-3 sm:gap-x-8">
         {DETAILS.map(({ icon: Icon, title, text, href }, i) => (
-          <li key={title} className="fade-down flex flex-col gap-1" style={delay(560 + i * 70)}>
+          <li key={title} className="fade-down flex flex-col gap-1" style={delay(650 + i * 70)}>
             <h3 className="flex items-center gap-2 text-sm font-semibold">
               <Icon className="size-4 text-primary-ink" aria-hidden />
               {title}
@@ -169,7 +173,7 @@ async function Intro() {
         ))}
       </ul>
 
-      <div className="fade-down flex flex-wrap items-center gap-2" style={delay(860)}>
+      <div className="fade-down flex flex-wrap items-center gap-2" style={delay(900)}>
         <Button asChild size="lg">
           <Link href="/signup" className="hover:no-underline">
             建立帳號，開始收藏

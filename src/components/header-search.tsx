@@ -1,6 +1,7 @@
 "use client";
 
 import { Search } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { useState } from "react";
 import { SearchBox } from "@/components/search-box";
@@ -12,6 +13,10 @@ import { Button } from "@/components/ui/button";
  */
 export function HeaderSearch() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+
+  // 首頁本身就有大搜尋框，不需要頁首的搜尋按鈕
+  if (pathname === "/") return null;
 
   return (
     <DialogPrimitive.Root open={open} onOpenChange={setOpen}>

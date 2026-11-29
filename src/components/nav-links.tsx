@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 const LINKS = [
   { href: "/saved", label: "收藏", match: ["/saved", "/wordbooks"] },
   { href: "/notes", label: "筆記", match: ["/notes"] },
-  { href: "/review", label: "複習", match: ["/review", "/settings"] },
+  { href: "/review", label: "卡片", match: ["/review", "/settings"] },
 ] as const;
 
 export function NavLinks() {
