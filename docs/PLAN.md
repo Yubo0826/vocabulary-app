@@ -182,6 +182,7 @@
   - ~~網站上顯示收藏的出處~~：擴充元件已不能收藏，舊資料的 `context_url`、`context_sentence` 保留在資料庫
   - 限制：Chrome 內建 PDF 檢視器與 Google Docs 抓不到選取文字
   - [x] 上架 Chrome 線上應用程式商店（2026-12-03 審核通過，v0.4.0，ID `emnjbfcnkbnnlfcagocgkjjmlcijjflc`，https://chromewebstore.google.com/detail/emnjbfcnkbnnlfcagocgkjjmlcijjflc）；隱私權政策在 `/privacy`。首頁「閱讀時查字」加上「加到 Chrome」連結
+  - [x] 工具列視窗（v0.5.0，2026-12-03）：點瀏覽器右上角的 Moji 圖示跳出 `extension/popup.html`，顯示登入狀態（`GET /api/extension/me`，經 background.js 帶網站 cookie）與使用方式；未登入時有「登入／建立帳號」，已登入時有「我的收藏／複習」。隱私權政策同步補上
   - 打包盡量不用框架；需要新套件時先詢問
 
 ## 待決定

@@ -3,7 +3,7 @@ import Link from "next/link";
 export const metadata = { title: "隱私權政策" };
 
 const CONTACT_EMAIL = "yubo0826@gmail.com";
-const UPDATED = "2026 年 11 月 25 日";
+const UPDATED = "2026 年 12 月 3 日";
 
 /**
  * 隱私權政策（網站與 Chrome 擴充元件共用，商店上架要填這頁的網址）。
@@ -57,6 +57,7 @@ export default function PrivacyPage() {
             擴充元件需要在所有網頁上執行，才能在您選取文字時顯示查字卡片。它<strong>只在您主動查字時</strong>（選取文字後按 Alt，或按右鍵選「在
             Moji 查詢」）把選取的文字傳送到 Moji 網站查詢。
           </li>
+          <li>點瀏覽器工具列上的 Moji 圖示時，擴充元件會向 Moji 網站查詢您是否已登入，並在視窗中顯示您的暱稱、Email 與大頭貼；這些資料不會另外儲存在擴充元件裡。</li>
           <li>擴充元件不會讀取、記錄或傳送您瀏覽的網址、網頁內容或瀏覽紀錄。</li>
           <li>透過擴充元件查字卡片查詢的單字不會寫入您的查字歷史；開啟 Moji 完整頁面後，則與在網站上查字相同。</li>
           <li>擴充元件的 storage 權限只用來保存 Moji 網站網址這一項設定。</li>

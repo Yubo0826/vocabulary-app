@@ -40,6 +40,11 @@ async function handleMessage(message, sender) {
       const res = await callApi(`${base}/api/extension/word?q=${encodeURIComponent(message.text)}`);
       return { ...res, base };
     }
+    case "me": {
+      // 工具列視窗（popup.js）顯示登入狀態
+      const res = await callApi(`${base}/api/extension/me`);
+      return { ...res, base };
+    }
     case "open": {
       // 只開 Moji 網站內的頁面
       const path = typeof message.path === "string" && message.path.startsWith("/") ? message.path : "/";

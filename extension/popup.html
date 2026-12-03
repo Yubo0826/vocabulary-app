@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <title>Moji 單字本</title>
+    <style>
+      /* 與查字卡片（content.js）同一組 Material 3 色票 */
+      :root {
+        --bg: #fbf8ff; --surface: #efedf4; --fg: #1b1b21; --muted: #5d5e67; --hairline: #c6c5d0;
+        --primary: #4263eb; --on-primary: #ffffff; --tonal: #dee1f9; --on-tonal: #2e3245; --danger: #ba1a1a;
+        color-scheme: light dark;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #131318; --surface: #2a292f; --fg: #e4e1e9; --muted: #b4b3be; --hairline: #46464f;
+          --primary: #b9c3ff; --on-primary: #102a8f; --tonal: #424659; --on-tonal: #dee1f9; --danger: #ffb4ab;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        width: 320px; margin: 0; padding: 16px; background: var(--bg); color: var(--fg);
+        font: 14px/1.55 "Roboto Flex", Roboto, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      }
+      h1 { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; font-size: 17px; font-weight: 700; }
+      h1 img { width: 28px; height: 28px; border-radius: 8px; }
+      h2 { margin: 18px 0 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
+      button { font: inherit; border: 0; cursor: pointer; }
+      button:focus-visible { outline: 3px solid color-mix(in srgb, var(--primary) 50%, transparent); outline-offset: 1px; }
+
+      .account { background: var(--surface); border-radius: 12px; padding: 12px 14px; min-height: 64px; }
+      .who { display: flex; align-items: center; gap: 10px; }
+      .avatar {
+        flex: none; width: 36px; height: 36px; border-radius: 999px; background: var(--tonal); color: var(--on-tonal);
+        display: inline-flex; align-items: center; justify-content: center; font-weight: 600; overflow: hidden;
+      }
+      .avatar img { width: 100%; height: 100%; object-fit: cover; }
+      .name { font-weight: 600; overflow-wrap: anywhere; }
+      .email { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+      .status { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+      .dot { width: 8px; height: 8px; border-radius: 999px; background: var(--muted); }
+      .dot.on { background: #2f9e44; }
+      .hint { color: var(--muted); font-size: 12px; margin: 4px 0 0; }
+      .error { color: var(--danger); font-size: 13px; margin: 0; }
+      .actions { display: flex; gap: 8px; margin-top: 10px; }
+      .btn {
+        height: 36px; padding: 0 16px; border-radius: 999px; font-weight: 500;
+        display: inline-flex; align-items: center; transition: background-color 150ms, filter 150ms;
+      }
+      .btn.filled { background: var(--primary); color: var(--on-primary); }
+      .btn.filled:hover { filter: brightness(1.08); }
+      .btn.text { background: transparent; color: var(--primary); padding: 0 12px; }
+      .btn.text:hover { background: color-mix(in srgb, var(--primary) 8%, transparent); }
+
+      ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+      ol li { display: flex; gap: 10px; }
+      .num {
+        flex: none; width: 22px; height: 22px; border-radius: 999px; background: var(--tonal); color: var(--on-tonal);
+        font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; margin-top: 1px;
+      }
+      kbd {
+        font: 12px ui-monospace, Consolas, monospace; padding: 0 5px; border-radius: 4px;
+        border: 1px solid var(--hairline); background: var(--surface);
+      }
+      .note { color: var(--muted); font-size: 12px; margin: 10px 0 0; }
+
+      footer {
+        display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--hairline);
+      }
+      .site { color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <h1><img src="icons/icon-192.png" alt="" />Moji 單字本</h1>
+
+    <section class="account" id="account" aria-live="polite">
+      <p class="hint">正在確認登入狀態…</p>
+    </section>
+
+    <h2>使用方式</h2>
+    <ol>
+      <li><span class="num">1</span><span>在網頁上選取英文單字或短片語時按住 <kbd>Alt</kbd>，或選好後按一下 <kbd>Alt</kbd>，就會跳出查字卡片。</span></li>
+      <li><span class="num">2</span><span>卡片上可聽發音；按「完整解釋」會在 Moji 開啟單字頁，在那裡收藏、寫筆記。</span></li>
+      <li><span class="num">3</span><span>長句或中文：選取後按右鍵，選「在 Moji 查詢」。</span></li>
+    </ol>
+    <p class="note">Chrome 內建的 PDF 檢視器與 Google 文件抓不到選取的文字，請改用右鍵或到網站搜尋。</p>
+
+    <footer>
+      <span class="site" id="site"></span>
+      <button type="button" class="btn text" id="options">選項</button>
+    </footer>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
