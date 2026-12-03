@@ -178,10 +178,10 @@
     - 2026-11-15 拿掉擴充元件的收藏（v0.4.0）：收藏改成一定要選單字本，卡片只查字＋「完整解釋」連到網站，`POST /api/extension/save` 已刪除
     - 後端：`GET /api/extension/word?q=`（`quickLookup()`，變化形轉原形，不需登入）
     - 登入：沿用網站登入，由 service worker 帶 Moji 網站的 cookie（實測可行，不用 bearer token）
-    - 請求來源檢查（`src/lib/extension.ts`）：有 Origin 時必須是擴充元件 ID（manifest 的 `key` 固定為 `jliagbbfhngfojafccnlfndkockoppcc`，上架後的 ID 加到 `EXTENSION_ORIGINS`）；Chrome 送 GET 不帶 Origin，改看自訂標頭 `X-Moji-Extension`
+    - 請求來源檢查（`src/lib/extension.ts`）：有 Origin 時必須是擴充元件 ID（manifest 的 `key` 固定為 `jliagbbfhngfojafccnlfndkockoppcc`，商店版 `emnjbfcnkbnnlfcagocgkjjmlcijjflc` 也寫死在程式裡；其他 ID 加到 `EXTENSION_ORIGINS`）；Chrome 送 GET 不帶 Origin，改看自訂標頭 `X-Moji-Extension`
   - ~~網站上顯示收藏的出處~~：擴充元件已不能收藏，舊資料的 `context_url`、`context_sentence` 保留在資料庫
   - 限制：Chrome 內建 PDF 檢視器與 Google Docs 抓不到選取文字
-  - 上架：自用以「載入未封裝項目」即可；公開需 Chrome 線上應用程式商店開發者帳號（一次 US$5）、審核與隱私權政策（見階段 6）
+  - [x] 上架 Chrome 線上應用程式商店（2026-12-03 審核通過，v0.4.0，ID `emnjbfcnkbnnlfcagocgkjjmlcijjflc`，https://chromewebstore.google.com/detail/emnjbfcnkbnnlfcagocgkjjmlcijjflc）；隱私權政策在 `/privacy`。首頁「閱讀時查字」加上「加到 Chrome」連結
   - 打包盡量不用框架；需要新套件時先詢問
 
 ## 待決定

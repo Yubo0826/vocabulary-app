@@ -4,6 +4,7 @@ import { type CSSProperties, Suspense } from "react";
 import { SearchBox } from "@/components/search-box";
 import { TagChip } from "@/components/tag-chip";
 import { Button } from "@/components/ui/button";
+import { EXTENSION_STORE_URL } from "@/lib/extension";
 import { getCurrentUser } from "@/lib/session";
 import { BentoSteps } from "./bento-steps";
 
@@ -126,10 +127,20 @@ const STEPS = [
   },
 ];
 
-const DETAILS = [
+const DETAILS: { icon: typeof Cloud; title: string; text: string; link?: { href: string; label: string } }[] = [
   { icon: Cloud, title: "雲端同步", text: "手機、電腦接著用，手機可以加入主畫面。" },
-  { icon: MousePointerClick, title: "閱讀時查字", text: "Chrome 擴充元件：讀英文網頁時反白＋Alt 就能查。" },
-  { icon: BookOpenCheck, title: "出處清楚", text: "釋義與例句來自開放授權的字典與例句庫，逐筆標示來源。", href: "/about" },
+  {
+    icon: MousePointerClick,
+    title: "閱讀時查字",
+    text: "Chrome 擴充元件：讀英文網頁時反白＋Alt 就能查。",
+    link: { href: EXTENSION_STORE_URL, label: "加到 Chrome" },
+  },
+  {
+    icon: BookOpenCheck,
+    title: "出處清楚",
+    text: "釋義與例句來自開放授權的字典與例句庫，逐筆標示來源。",
+    link: { href: "/about", label: "看來源" },
+  },
 ];
 
 /**
@@ -154,7 +165,7 @@ async function Intro() {
       <BentoSteps baseDelay={260} steps={STEPS.map(({ title, text, Preview }) => ({ title, text, preview: <Preview /> }))} />
 
       <ul className="grid gap-5 border-t pt-8 sm:grid-cols-3 sm:gap-x-8">
-        {DETAILS.map(({ icon: Icon, title, text, href }, i) => (
+        {DETAILS.map(({ icon: Icon, title, text, link }, i) => (
           <li key={title} className="fade-down flex flex-col gap-1" style={delay(650 + i * 70)}>
             <h3 className="flex items-center gap-2 text-sm font-semibold">
               <Icon className="size-4 text-primary-ink" aria-hidden />
@@ -162,10 +173,16 @@ async function Intro() {
             </h3>
             <p className="text-sm text-pretty text-muted-foreground">
               {text}
-              {href && (
+              {link && (
                 <>
                   {" "}
-                  <Link href={href}>看來源</Link>
+                  {link.href.startsWith("http") ? (
+                    <a href={link.href} target="_blank" rel="noopener noreferrer">
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link href={link.href}>{link.label}</Link>
+                  )}
                 </>
               )}
             </p>
