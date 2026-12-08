@@ -92,8 +92,9 @@ export function FreeNoteDialog({ note, open: openProp, onOpenChange: onOpenChang
           )}
         </DialogTrigger>
       )}
-      {/* 沒有說明文字，明確關掉 aria-describedby 以免 Radix 警告 */}
-      <DialogContent aria-describedby={undefined} className="sm:max-w-xl">
+      {/* 沒有說明文字，明確關掉 aria-describedby 以免 Radix 警告。
+          點視窗外不關閉：打字時誤點會丟掉整段內容，要關就按 ×、取消或 Esc */}
+      <DialogContent aria-describedby={undefined} className="sm:max-w-xl" onInteractOutside={(e) => e.preventDefault()}>
         <DialogHeader>
           <DialogTitle>{editing ? "編輯筆記" : "新增筆記"}</DialogTitle>
         </DialogHeader>

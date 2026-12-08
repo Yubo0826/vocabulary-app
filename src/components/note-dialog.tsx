@@ -80,8 +80,9 @@ export function NoteDialog({ headword, note, tags: savedTags, compact, open: ope
           </Button>
         </DialogTrigger>
       )}
-      {/* 沒有說明文字，明確關掉 aria-describedby 以免 Radix 警告 */}
-      <DialogContent aria-describedby={undefined} className="sm:max-w-xl">
+      {/* 沒有說明文字，明確關掉 aria-describedby 以免 Radix 警告。
+          點視窗外不關閉：打字時誤點會丟掉整段內容，要關就按 ×、取消或 Esc */}
+      <DialogContent aria-describedby={undefined} className="sm:max-w-xl" onInteractOutside={(e) => e.preventDefault()}>
         <DialogHeader>
           <DialogTitle>{compact ? `「${compact.display}」的筆記` : "筆記"}</DialogTitle>
         </DialogHeader>
