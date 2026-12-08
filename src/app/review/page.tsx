@@ -2,6 +2,7 @@ import { Settings } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Button } from "@/components/ui/button";
+import { getSettings } from "@/lib/review";
 import { getReviewState } from "@/lib/review-session";
 import { requireUser } from "@/lib/session";
 import { RatingHelp } from "./rating-help";
@@ -33,6 +34,10 @@ export default function ReviewPage() {
 
 async function Review() {
   const user = await requireUser("/review");
-  const initial = await getReviewState(user.id);
-  return <ReviewSession initial={initial} />;
+  const [initial, settings] = await Promise.all([getReviewState(user.id), getSettings(user.id)]);
+  // ReviewSession 把 initial 存進 useState，之後的新 props 不會蓋過去；而 cacheComponents 會把離開的頁面
+  // 藏起來保留狀態（React Activity），從設定頁回來時元件還是同一個，就會顯示舊設定算出的卡片與數量。
+  // 用設定當 key：設定一改就重新掛載，從新的狀態開始；設定沒變時保留複習到一半的狀態
+  const key = [settings.newCardsPerDay, settings.desiredRetention, settings.dayStartsAtHour, settings.timezone, settings.frontExample].join("|");
+  return <ReviewSession key={key} initial={initial} />;
 }
