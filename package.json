@@ -13,6 +13,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
+    "pack:extension": "node scripts/pack-extension.mjs",
     "import:ecdict": "tsx scripts/import/ecdict.ts",
     "import:tatoeba": "tsx scripts/import/tatoeba.ts",
     "import:llm-examples": "tsx scripts/import/llm-examples.ts",
